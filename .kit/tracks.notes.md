@@ -69,3 +69,9 @@ Could we walk users through using lastfm as a Spotify bridge in the onboarding p
 <!-- from: note-button -->
 
 Can we show the map for Garmin runs?
+
+## 2026-11-30 21:22Z
+
+<!-- from: note-button -->
+
+when i open tracks it says sign in with strava, i think it should be add garmin api key because we cannot poll strava users data right? or we can but only for five users?
