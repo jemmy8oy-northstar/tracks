@@ -57,3 +57,21 @@ Would be more secure all in vault right or is that overkill?
 ## 2026-10-31 16:46Z · BEH-SHARE-2
 
 I thought we agreed yes add it
+
+## 2026-11-25 07:46Z
+
+<!-- from: note-button -->
+
+Could we walk users through using lastfm as a Spotify bridge in the onboarding process. I know it’s not that clean but lets us scale to more than 5.
+
+## 2026-11-25 07:47Z
+
+<!-- from: note-button -->
+
+Can we show the map for Garmin runs?
+
+## 2026-11-30 21:22Z
+
+<!-- from: note-button -->
+
+when i open tracks it says sign in with strava, i think it should be add garmin api key because we cannot poll strava users data right? or we can but only for five users?
