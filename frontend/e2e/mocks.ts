@@ -8,6 +8,12 @@ export type Me = {
   stravaWriteGranted?: boolean;
   /** BEH-SHARE-2: the runner's opt-in. Absent = off. */
   writeSongsToStravaDescription?: boolean;
+  /** BEH-CONNECT-5: another runner can still connect Spotify. Absent = a slot is free. */
+  spotifySlotFree?: boolean;
+  /** BEH-CONNECT-5: Last.fm is switched on. Absent = off. */
+  lastFmAvailable?: boolean;
+  /** BEH-CONNECT-5: the runner's saved Last.fm username. Absent = none. */
+  lastFmUsername?: string | null;
 } | null;
 
 /**
@@ -34,6 +40,6 @@ export async function mockApi(page: Page, me: Me = { athleteId: 1, spotifyConnec
 /** Registered after mockApi's default, this wins. */
 export async function mockMe(page: Page, me: Me): Promise<void> {
   await page.route('**/api/me', (route) =>
-    me ? route.fulfill({ json: me }) : route.fulfill({ status: 401, json: { title: 'Unauthorized' } }),
+    me ? route.fulfill({ json: { spotifySlotFree: true, lastFmAvailable: false, lastFmUsername: null, ...me } }) : route.fulfill({ status: 401, json: { title: 'Unauthorized' } }),
   );
 }

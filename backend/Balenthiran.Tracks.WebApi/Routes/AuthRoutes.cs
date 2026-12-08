@@ -39,6 +39,8 @@ public static class AuthRoutes
         parentGroup.MapGet("/me", GetMe).RequireAuthorization().WithName("GetMe");
         // The cookie is SameSite=Lax, so a cross-site page cannot send it; JSON content type also forces a CORS preflight.
         parentGroup.MapPut("/me/strava-description", SetStravaDescription).RequireAuthorization().WithName("SetStravaDescription");
+        parentGroup.MapPut("/me/lastfm", SetLastFm).RequireAuthorization().WithName("SetLastFm");
+        parentGroup.MapDelete("/me/lastfm", ClearLastFm).RequireAuthorization().WithName("ClearLastFm");
 
         return parentGroup;
     }
@@ -110,10 +112,27 @@ public static class AuthRoutes
         return TypedResults.NoContent();
     }
 
-    private static async Task<Ok<MeResponse>> GetMe(ClaimsPrincipal principal, IUserService users, CancellationToken cancellationToken)
+    private static async Task<Ok<MeResponse>> GetMe(
+        ClaimsPrincipal principal, IUserService users, ISpotifySlots slots, ILastFmSettings lastFm, CancellationToken cancellationToken)
     {
         var user = await users.GetSignedInAsync(principal.UserId(), cancellationToken);
-        return TypedResults.Ok(new MeResponse(user.StravaAthleteId, user.SpotifyConnected, user.StravaWriteGranted, user.WriteSongsToStravaDescription));
+        return TypedResults.Ok(new MeResponse(
+            user.StravaAthleteId, user.SpotifyConnected, user.StravaWriteGranted, user.WriteSongsToStravaDescription,
+            await slots.HasFreeSlotAsync(cancellationToken), lastFm.IsConfigured, user.LastFmUsername));
+    }
+
+    // BEH-CONNECT-5: the Last.fm way to bring songs in when Spotify has no slot left.
+    private static async Task<NoContent> SetLastFm(
+        LastFmUsernameRequest request, ClaimsPrincipal principal, IUserService users, CancellationToken cancellationToken)
+    {
+        await users.SetLastFmUsernameAsync(principal.UserId(), request.Username ?? string.Empty, cancellationToken);
+        return TypedResults.NoContent();
+    }
+
+    private static async Task<NoContent> ClearLastFm(ClaimsPrincipal principal, IUserService users, CancellationToken cancellationToken)
+    {
+        await users.SetLastFmUsernameAsync(principal.UserId(), null, cancellationToken);
+        return TypedResults.NoContent();
     }
 
     // BEH-SHARE-2. Turning it on without Strava's write grant is a 409 (the runner has to reconnect first); turning it off always works.

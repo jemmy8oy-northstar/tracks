@@ -13,7 +13,7 @@ public class StravaWebhookServiceTests
     {
         var queue = new RunSyncQueue();
         var settings = new StravaSettings { VerifyToken = verifyToken };
-        return (new StravaWebhookService(settings, queue, new UserService(db.Context()), NullLogger<StravaWebhookService>.Instance), queue);
+        return (new StravaWebhookService(settings, queue, new UserService(db.Context(), new LastFmSettings()), NullLogger<StravaWebhookService>.Instance), queue);
     }
 
     private static StravaWebhookEvent Event(string objectType = "activity", string aspect = "create", long owner = Athlete, long id = 99) =>
