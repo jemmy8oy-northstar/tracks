@@ -190,6 +190,40 @@
         }
       }
     },
+    "/api/me/lastfm": {
+      "put": {
+        "tags": [
+          "AuthRoutes"
+        ],
+        "operationId": "SetLastFm",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LastFmUsernameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "AuthRoutes"
+        ],
+        "operationId": "ClearLastFm",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
     "/api/strava/webhook": {
       "get": {
         "tags": [
@@ -325,12 +359,26 @@
         "type": "string",
         "format": "binary"
       },
+      "LastFmUsernameRequest": {
+        "required": [
+          "username"
+        ],
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          }
+        }
+      },
       "MeResponse": {
         "required": [
           "athleteId",
           "spotifyConnected",
           "stravaWriteGranted",
-          "writeSongsToStravaDescription"
+          "writeSongsToStravaDescription",
+          "spotifySlotFree",
+          "lastFmAvailable",
+          "lastFmUsername"
         ],
         "type": "object",
         "properties": {
@@ -350,6 +398,18 @@
           },
           "writeSongsToStravaDescription": {
             "type": "boolean"
+          },
+          "spotifySlotFree": {
+            "type": "boolean"
+          },
+          "lastFmAvailable": {
+            "type": "boolean"
+          },
+          "lastFmUsername": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

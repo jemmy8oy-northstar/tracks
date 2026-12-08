@@ -280,7 +280,6 @@ behaviour BEH-CONNECT-5 "A runner without a Spotify slot is walked through conne
   layer ux
   source defined tracks.notes.md#2026-11-25-0746
   review unreviewed
-  pending
   priority 3
   actor runner
   given runner:SignedInWithoutSpotify
@@ -295,7 +294,7 @@ behaviour BEH-CONNECT-5 "A runner without a Spotify slot is walked through conne
   contract my assumption: Tracks' Last.fm API key is a new cluster secret, so setting it up is his, like the Garmin key (BEH-SYNC-8)
   contract measured 2026-12-01 from dev: Spotify is wired straight into the run sync (RunSyncProcessor takes ISpotifyClient and its plays), so Last.fm needs a second song source beside it. Tracks also keeps no count of Spotify's 5 slots, so "without a slot" has nothing to read yet
   contract decided 2026-12-08 (tracks#39, his question unanswered, so its default stands): Tracks gets one song-source interface that both Spotify and Last.fm feed, picked per runner, and a count of Spotify's 5 slots. The Last.fm way is built switched off: with no Last.fm API key secret set, onboarding offers only Connect Spotify, as today. Setting up the secret stays his
-  contract left: the onboarding screens (Connect Spotify while a slot is free, or the three Last.fm steps) are not built; slice 1 built the song-source seam, the Last.fm source and the slot count
+  contract built 2026-12-08 (tracks#39): Home shows Connect Spotify while a slot is free or Last.fm is off, otherwise the three Last.fm steps with a username box (PUT /api/me/lastfm); a saved username shows with Disconnect Last.fm (DELETE). The username is checked against Last.fm's rule (2 to 15 letters, digits, _ or -, starting with a letter)
 
 behaviour BEH-MAP-1 "Each workout shows the songs played during it, pinned along its route"
   in FEAT-MAP

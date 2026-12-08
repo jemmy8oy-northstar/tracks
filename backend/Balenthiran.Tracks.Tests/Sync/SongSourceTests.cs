@@ -189,7 +189,7 @@ public class SongSourceTests
             await ctx.SaveChangesAsync();
         }
 
-        var user = await new UserService(db.Context()).GetSignedInAsync(entity.Id);
+        var user = await new UserService(db.Context(), new LastFmSettings()).GetSignedInAsync(entity.Id);
 
         Assert.Equal("stored-name", user.LastFmUsername);
         Assert.False(user.SpotifyConnected);

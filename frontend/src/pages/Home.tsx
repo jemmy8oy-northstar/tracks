@@ -1,6 +1,7 @@
 import { useRef, type ChangeEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Hero from '../components/Hero';
+import { LastFmConnected, LastFmSteps } from '../components/LastFmOnboarding';
 import RouteMap from '../components/RouteMap';
 import ShareCard from '../components/ShareCard';
 import { Badge, Button } from '../components/ui';
@@ -217,7 +218,13 @@ const Home = () => {
     return (
       <>
         <Hero>
-          {!me.spotifyConnected && (
+          {/* BEH-CONNECT-5: with no Spotify slot left and Last.fm switched on, walk the runner through Last.fm instead.
+              Without Last.fm configured this is exactly the old Connect Spotify. */}
+          {!me.spotifyConnected && me.lastFmUsername == null && !me.spotifySlotFree && me.lastFmAvailable && (
+            <LastFmSteps onSaved={refetch} />
+          )}
+          {me.lastFmUsername != null && <LastFmConnected username={me.lastFmUsername} onChanged={refetch} />}
+          {!me.spotifyConnected && me.lastFmUsername == null && (me.spotifySlotFree || !me.lastFmAvailable) && (
             <div>
               <a className={linkButton} href={apiHref('api/auth/spotify')}>
                 <span className="ui-button__label">Connect Spotify</span>
