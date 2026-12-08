@@ -125,6 +125,9 @@ namespace Balenthiran.Tracks.Database.Migrations
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("LastFmUsername")
+                        .HasColumnType("text");
+
                     b.Property<string>("SpotifyRefreshToken")
                         .HasColumnType("text");
 

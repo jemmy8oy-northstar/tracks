@@ -9,7 +9,7 @@ namespace Balenthiran.Tracks.Services;
 public class RunUploadService(
     IUserService users,
     IFitFileReader reader,
-    ISpotifyClient spotify,
+    ISongSourcePicker songSources,
     IRunSongMatcher matcher,
     IRunContextNamer contextNamer,
     IRunHighlights highlights,
@@ -24,11 +24,11 @@ public class RunUploadService(
         // Read the file first: a bad one is the runner's to fix whether or not Spotify is connected.
         var fit = reader.Read(file);
         var user = await users.GetSignedInAsync(userId, cancellationToken);
-        if (!user.SpotifyConnected)
-            throw new ValidationException("Connect Spotify first: songs can't be matched to a run without it.");
+        var source = songSources.PickFor(user)
+            ?? throw new ValidationException("Connect Spotify first: songs can't be matched to a run without it.");
 
-        // Same as a Strava run (BEH-SYNC-1): recently-played holds the last 50 plays, matched by the run's start and end.
-        var plays = await spotify.GetRecentlyPlayedAsync(user.Id, fit.StartedAt, cancellationToken);
+        // Same as a Strava run (BEH-SYNC-1): the source's plays, matched by the run's start and end.
+        var plays = await source.GetPlaysAsync(user, fit.StartedAt, cancellationToken);
         var songs = matcher.Match(fit.StartedAt, TimeSpan.FromSeconds(fit.ElapsedSeconds), plays);
         var context = await contextNamer.NameAsync(user.Id, songs, cancellationToken);
         var picks = highlights.Pick(songs, fit.ElapsedSeconds, fit.Streams);

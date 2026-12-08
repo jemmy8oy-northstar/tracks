@@ -10,7 +10,7 @@ public class RunSyncProcessor(
     ISpotifySettings spotifySettings,
     IUserService users,
     IStravaClient strava,
-    ISpotifyClient spotify,
+    ISongSourcePicker songSources,
     IRunSongMatcher matcher,
     IRunContextNamer contextNamer,
     IRunHighlights highlights,
@@ -34,8 +34,9 @@ public class RunSyncProcessor(
         }
 
         // Recently-played only keeps the last 50 plays and cannot be read back later, so with no
-        // Spotify there is nothing to pair the run with.
-        if (!user.SpotifyConnected)
+        // song source (Spotify, or Last.fm where it is switched on) there is nothing to pair the run with.
+        var source = songSources.PickFor(user);
+        if (source is null)
         {
             logger.LogInformation("Skipping activity {ActivityId}: the user has not connected Spotify.", activityId);
             return;
@@ -48,7 +49,7 @@ public class RunSyncProcessor(
             return;
         }
 
-        var plays = await spotify.GetRecentlyPlayedAsync(user.Id, activity.StartDate, cancellationToken);
+        var plays = await source.GetPlaysAsync(user, activity.StartDate, cancellationToken);
         var songs = matcher.Match(activity.StartDate, TimeSpan.FromSeconds(activity.ElapsedTimeSeconds), plays);
         var context = await contextNamer.NameAsync(user.Id, songs, cancellationToken);
         var (withPicks, route, streamsRead) = await WithStreamsAsync(user.Id, activity.Id, activity.ElapsedTimeSeconds, songs, cancellationToken);

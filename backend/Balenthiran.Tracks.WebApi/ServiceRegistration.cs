@@ -41,6 +41,9 @@ public static class ServiceRegistration
             sp.GetRequiredService<IConfiguration>().GetSection("Spotify").Get<SpotifySettings>() ?? new SpotifySettings());
         services.AddSingleton<IGarminSettings>(sp =>
             sp.GetRequiredService<IConfiguration>().GetSection("Garmin").Get<GarminSettings>() ?? new GarminSettings());
+        // BEH-CONNECT-5: empty LastFm:ApiKey = switched off; nothing then picks Last.fm for anyone.
+        services.AddSingleton<ILastFmSettings>(sp =>
+            sp.GetRequiredService<IConfiguration>().GetSection("LastFm").Get<LastFmSettings>() ?? new LastFmSettings());
         services.AddSingleton(TimeProvider.System);
         services.AddHttpClient();
         services.AddScoped<IUserService, UserService>();
@@ -57,6 +60,11 @@ public static class ServiceRegistration
         services.AddSingleton<IStravaDescriptionWriter, StravaDescriptionWriter>();
         services.AddSingleton<ISpotifyClient>(sp => new SpotifyClient(
             sp.GetRequiredService<IHttpClientFactory>().CreateClient(), sp.GetRequiredService<ISpotifyTokenProvider>()));
+        services.AddSingleton<SpotifySongSource>();
+        services.AddSingleton(sp => new LastFmClient(
+            sp.GetRequiredService<IHttpClientFactory>().CreateClient(), sp.GetRequiredService<ILastFmSettings>()));
+        services.AddSingleton<ISongSourcePicker, SongSourcePicker>();
+        services.AddScoped<ISpotifySlots, SpotifySlots>();
         services.AddSingleton<IGarminClient>(sp => new GarminClient(
             sp.GetRequiredService<IHttpClientFactory>().CreateClient(), sp.GetRequiredService<IGarminSettings>(),
             sp.GetRequiredService<TimeProvider>()));

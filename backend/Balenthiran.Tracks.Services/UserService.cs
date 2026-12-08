@@ -55,6 +55,7 @@ public class UserService(AppDbContext db) : IUserService
         Id = user.Id,
         StravaAthleteId = user.StravaAthleteId,
         SpotifyConnected = user.SpotifyRefreshToken is not null,
+        LastFmUsername = user.LastFmUsername,
         StravaWriteGranted = HasWriteScope(user),
         WriteSongsToStravaDescription = user.WriteSongsToStravaDescription,
     };
