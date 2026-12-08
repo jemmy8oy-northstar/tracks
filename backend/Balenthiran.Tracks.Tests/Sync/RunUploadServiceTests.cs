@@ -34,7 +34,7 @@ public class RunUploadServiceTests
     };
 
     internal static RunUploadService Build(TestDb db, FakeSpotify spotify) =>
-        new(new UserService(db.Context()), new FitFileReader(), spotify, new RunSongMatcher(),
+        new(new UserService(db.Context(), new LastFmSettings()), new FitFileReader(), SongSourceTests.SpotifyOnly(spotify), new RunSongMatcher(),
             new RunContextNamer(spotify, NullLogger<RunContextNamer>.Instance), new RunHighlights(), new RunStore(db.Context()),
             NullLogger<RunUploadService>.Instance);
 

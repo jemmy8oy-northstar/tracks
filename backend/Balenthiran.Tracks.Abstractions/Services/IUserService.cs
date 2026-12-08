@@ -16,6 +16,13 @@ public interface IUserService
     /// </summary>
     Task SetWriteSongsToStravaAsync(Guid userId, bool enabled, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// BEH-CONNECT-5: saves (or, with null, clears) the Last.fm username songs are read from. Throws
+    /// <c>ValidationException</c> when Last.fm is not configured or the name is not one Last.fm allows.
+    /// Clearing always works.
+    /// </summary>
+    Task SetLastFmUsernameAsync(Guid userId, string? username, CancellationToken cancellationToken = default);
+
     /// <summary>Deletes the user and all their runs. Does nothing for an unknown athlete.</summary>
     Task DeleteByAthleteAsync(long athleteId, CancellationToken cancellationToken = default);
 }

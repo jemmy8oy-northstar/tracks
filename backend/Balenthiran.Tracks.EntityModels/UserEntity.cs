@@ -11,6 +11,9 @@ public class UserEntity
 
     public string? SpotifyRefreshToken { get; set; }
 
+    /// <summary>BEH-CONNECT-5: the Last.fm username the runner's songs are read from when they have no Spotify. Public, so stored plain.</summary>
+    public string? LastFmUsername { get; set; }
+
     /// <summary>The scopes Strava granted at the last sign-in, comma separated. Null for a runner who signed in before Tracks kept it (read-only then).</summary>
     public string? StravaScope { get; set; }
 

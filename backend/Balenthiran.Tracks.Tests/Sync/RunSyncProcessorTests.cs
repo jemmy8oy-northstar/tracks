@@ -94,7 +94,7 @@ public class RunSyncProcessorTests
 
     private static RunSyncProcessor Build(
         TestDb db, FakeStrava strava, FakeSpotify spotify, StravaSettings? stravaSettings = null, SpotifySettings? spotifySettings = null) =>
-        new(stravaSettings ?? ConfiguredStrava, spotifySettings ?? ConfiguredSpotify, new UserService(db.Context()), strava, spotify,
+        new(stravaSettings ?? ConfiguredStrava, spotifySettings ?? ConfiguredSpotify, new UserService(db.Context(), new LastFmSettings()), strava, SongSourceTests.SpotifyOnly(spotify),
             new RunSongMatcher(), new RunContextNamer(spotify, NullLogger<RunContextNamer>.Instance), new RunHighlights(), new RunStore(db.Context()),
             new StravaDescriptionWriter(strava, NullLogger<StravaDescriptionWriter>.Instance), NullLogger<RunSyncProcessor>.Instance);
 

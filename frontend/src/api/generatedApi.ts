@@ -65,6 +65,16 @@ const injectedRtkApi = api.injectEndpoints({
         body: queryArg.stravaDescriptionRequest,
       }),
     }),
+    setLastFm: build.mutation<SetLastFmApiResponse, SetLastFmApiArg>({
+      query: (queryArg) => ({
+        url: `/api/me/lastfm`,
+        method: "PUT",
+        body: queryArg.lastFmUsernameRequest,
+      }),
+    }),
+    clearLastFm: build.mutation<ClearLastFmApiResponse, ClearLastFmApiArg>({
+      query: () => ({ url: `/api/me/lastfm`, method: "DELETE" }),
+    }),
     verifyStravaWebhook: build.query<
       VerifyStravaWebhookApiResponse,
       VerifyStravaWebhookApiArg
@@ -131,6 +141,12 @@ export type SetStravaDescriptionApiResponse = unknown;
 export type SetStravaDescriptionApiArg = {
   stravaDescriptionRequest: StravaDescriptionRequest;
 };
+export type SetLastFmApiResponse = unknown;
+export type SetLastFmApiArg = {
+  lastFmUsernameRequest: LastFmUsernameRequest;
+};
+export type ClearLastFmApiResponse = unknown;
+export type ClearLastFmApiArg = void;
 export type VerifyStravaWebhookApiResponse = /** status 200 OK */ {
   [key: string]: string;
 };
@@ -156,9 +172,15 @@ export type MeResponse = {
   spotifyConnected: boolean;
   stravaWriteGranted: boolean;
   writeSongsToStravaDescription: boolean;
+  spotifySlotFree: boolean;
+  lastFmAvailable: boolean;
+  lastFmUsername: null | string;
 };
 export type StravaDescriptionRequest = {
   enabled: boolean;
+};
+export type LastFmUsernameRequest = {
+  username: string;
 };
 export type StravaWebhookEvent = {
   object_type?: null | string;
@@ -200,6 +222,8 @@ export const {
   useFinishSpotifyConnectQuery,
   useGetMeQuery,
   useSetStravaDescriptionMutation,
+  useSetLastFmMutation,
+  useClearLastFmMutation,
   useVerifyStravaWebhookQuery,
   useReceiveStravaWebhookEventMutation,
   useGetRunsQuery,
