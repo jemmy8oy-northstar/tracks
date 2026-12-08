@@ -294,7 +294,7 @@ behaviour BEH-CONNECT-5 "A runner without a Spotify slot is walked through conne
   contract this lifts Spotify's 5-user cap but not Strava's 10 connected athletes (BEH-CONNECT-4). A Garmin upload (BEH-SYNC-7) doesn't count against Strava's cap
   contract my assumption: Tracks' Last.fm API key is a new cluster secret, so setting it up is his, like the Garmin key (BEH-SYNC-8)
   contract measured 2026-12-01 from dev: Spotify is wired straight into the run sync (RunSyncProcessor takes ISpotifyClient and its plays), so Last.fm needs a second song source beside it. Tracks also keeps no count of Spotify's 5 slots, so "without a slot" has nothing to read yet
-  needs-context "Last.fm needs one song-source interface that both Spotify and Last.fm feed, picked per runner, plus a count of Spotify's 5 slots. A new interface is your call. Silence by 2026-12-08: I add both and build it, switched off until you add a Last.fm API key secret."
+  contract decided 2026-12-08 (tracks#39, his question unanswered, so its default stands): Tracks gets one song-source interface that both Spotify and Last.fm feed, picked per runner, and a count of Spotify's 5 slots. The Last.fm way is built switched off: with no Last.fm API key secret set, onboarding offers only Connect Spotify, as today. Setting up the secret stays his
 
 behaviour BEH-MAP-1 "Each workout shows the songs played during it, pinned along its route"
   in FEAT-MAP
